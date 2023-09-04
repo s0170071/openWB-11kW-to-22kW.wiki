@@ -15,7 +15,7 @@
 
 
 ## Remove the 11kW restriction
-The limit is not in the code. It used to be but is no more. It is instead stored in the EVSE Din module, register 2007. The value is amperes. In order to lift the restriction, the value 32 needs to be written into the EVSE module. It is connected via USB to the Raspberry in your openWB.
+The limit is not in the code. It used to be but is no more. It is instead stored in the EVSE Din module, register 2007. The value is amperes. In order to lift the restriction, the value 32 needs to be written into the EVSE module. It is connected via USB to the Raspberry in your openWB. Fear not, a small python script will do the job.
 
 1. copy the file below into the home folder of user openwb. If you still have the SD card in your reader, use your host machine to do this. Alternatively you can get this done via SSH
 2. intall the SD card in your wall box and boot. 
@@ -61,3 +61,9 @@ client.write_registers(2007,32,unit=1)
 rq = client.read_holding_registers(2007,1,unit=1)
 print('new current limit value: [A] ', rq.registers)
 ```
+
+
+### set up openWB
+There are a number of places that need to be configured in the openWB software. 
+If it acts up, you have to reset it (factory set up) and configure from scratch. The reason is that openWB stores a lot of parameters in MQTT and there are some hickups if an old value is persisted... Also it totally fails if you try to set a root user when you write the image (e.g. with RPI imager)
+ 
